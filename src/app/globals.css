@@ -18,3 +18,37 @@ body {
 button {
   cursor: pointer;
 }
+
+
+.diamond-outer,
+.diamond-middle,
+.diamond-inner {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(45deg);
+}
+
+.diamond-outer {
+  animation: rotate-diamond 60s linear infinite;
+  opacity: 0.4;
+}
+
+.diamond-middle {
+  animation: rotate-diamond 50s linear infinite reverse;
+  opacity: 0.6;
+}
+
+.diamond-inner {
+  animation: rotate-diamond 40s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes rotate-diamond {
+  from {
+    transform: rotate(45deg);
+  }
+
+  to {
+    transform: rotate(405deg);
+  }
+}
