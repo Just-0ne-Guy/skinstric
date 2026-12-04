@@ -19,6 +19,10 @@ button {
   cursor: pointer;
 }
 
+button[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
 
 .diamond-outer,
 .diamond-middle,
@@ -50,5 +54,54 @@ button {
 
   to {
     transform: rotate(405deg);
+  }
+}
+
+/* Analysis Selection Diamond */
+
+.analysis-diamond {
+  position: absolute;
+  width: min(32vw, 500px);
+  aspect-ratio: 1 / 1;
+  border: 3px dotted #a0a4ab;
+  opacity: 0;
+  transform: rotate(45deg) scale(0);
+}
+
+.diamond-expand {
+  animation: diamond-expand 400ms ease-out forwards;
+}
+
+.diamond-collapse {
+  animation: diamond-collapse 200ms ease-in forwards;
+}
+
+@keyframes diamond-expand {
+  from {
+    transform: rotate(45deg) scale(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: rotate(45deg) scale(1);
+    opacity: 0.5;
+  }
+}
+
+@keyframes diamond-collapse {
+  from {
+    transform: rotate(45deg) scale(1);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: rotate(45deg) scale(0);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .analysis-diamond {
+    width: 75vw;
   }
 }

@@ -165,7 +165,7 @@ export default function Testing() {
           <button
             onClick={() => router.push("/result")}
             className="group absolute bottom-8 right-8 z-20 flex items-center gap-5"
-          >
+          >                                                                                                                       
             <span className="text-sm font-semibold">PROCEED</span>
 
             <div className="flex h-8 w-8 rotate-45 items-center justify-center border border-[#1a1b1c] transition-transform duration-300 group-hover:scale-125">

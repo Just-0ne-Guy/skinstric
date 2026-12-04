@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Navbar() {
   return (
-    <nav className="flex h-16 w-full items-center justify-between px-8">
+    <nav className="flex h-16 w-full items-center justify-between px-4 md:px-8">
       <div className="flex items-center gap-4">
         <Link href="/" className="text-sm font-semibold">
           SKINSTRIC
