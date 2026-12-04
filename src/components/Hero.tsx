@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { IoCaretBack, IoCaretForward } from "react-icons/io5";
-import RotatingDiamonds from "./RotatingDdiamonds";
+import RotatingDiamonds from "./RotatingDiamonds";
 
 export default function Hero() {
   const [hovered, setHovered] = useState<"left" | "right" | null>(null);

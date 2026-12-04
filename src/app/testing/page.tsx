@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { IoCaretBack, IoCaretForward } from "react-icons/io5";
 import Navbar from "@/src/components/Navbar";
-import RotatingDiamonds from "@/src/components/RotatingDdiamonds";
+import RotatingDiamonds from "@/src/components/RotatingDiamonds";
 import { submitUserInfo } from "@/src/lib/api";
 
 export default function Testing() {
@@ -40,9 +40,11 @@ export default function Testing() {
     try {
       setLoading(true);
 
-      const data = await submitUserInfo(name.trim(), location.trim());
+      await submitUserInfo(
+  name.trim(),
+  location.trim()
+);
 
-      console.log("API Response:", data);
 
       localStorage.setItem("name", name.trim());
       localStorage.setItem("location", location.trim());

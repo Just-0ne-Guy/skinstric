@@ -1,6 +1,6 @@
 
 import Image from "next/image";
-import RotatingDiamonds from "@/src/components/RotatingDdiamonds";
+import RotatingDiamonds from "@/src/components/RotatingDiamonds";
 
 export default function CameraLoading() {
   return (

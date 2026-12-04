@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -16,15 +15,11 @@ const categories: Category[] = ["race", "age", "gender"];
 export default function Summary() {
   const router = useRouter();
 
-  const [demographics, setDemographics] =
-    useState<Demographics | null>(null);
+  const [demographics, setDemographics] = useState<Demographics | null>(null);
 
-  const [activeCategory, setActiveCategory] =
-    useState<Category>("race");
+  const [activeCategory, setActiveCategory] = useState<Category>("race");
 
-  const [selected, setSelected] = useState<
-    Record<Category, string>
-  >({
+  const [selected, setSelected] = useState<Record<Category, string>>({
     race: "",
     age: "",
     gender: "",
@@ -34,48 +29,48 @@ export default function Summary() {
 
   // Find the attribute with the highest score
   const getHighest = (scores: Record<string, number>) => {
-    return Object.entries(scores).sort(
-      (a, b) => b[1] - a[1]
-    )[0]?.[0] ?? "";
+    return Object.entries(scores).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
   };
 
   // Load API results from local storage
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem("demographics");
+    const loadResults = () => {
+      try {
+        const stored = localStorage.getItem("demographics");
 
-      if (!stored) {
-        setError("No analysis results found.");
-        return;
+        if (!stored) {
+          setError("No analysis results found.");
+          return;
+        }
+
+        const data: Demographics = JSON.parse(stored);
+
+        const defaults = {
+          race: getHighest(data.race),
+          age: getHighest(data.age),
+          gender: getHighest(data.gender),
+        };
+
+        setDemographics(data);
+        setSelected(defaults);
+      } catch {
+        setError("Unable to load analysis results.");
       }
+    };
 
-      const data: Demographics = JSON.parse(stored);
+    const timer = setTimeout(loadResults, 0);
 
-      const defaults = {
-        race: getHighest(data.race),
-        age: getHighest(data.age),
-        gender: getHighest(data.gender),
-      };
-
-      setDemographics(data);
-      setSelected(defaults);
-    } catch {
-      setError("Unable to load analysis results.");
-    }
+    return () => clearTimeout(timer);
   }, []);
 
   // Sort active category scores
   const sortedScores = demographics
-    ? Object.entries(demographics[activeCategory]).sort(
-        (a, b) => b[1] - a[1]
-      )
+    ? Object.entries(demographics[activeCategory]).sort((a, b) => b[1] - a[1])
     : [];
 
   // Get the currently selected percentage
   const percentage = demographics
-    ? (demographics[activeCategory][
-        selected[activeCategory]
-      ] ?? 0) * 100
+    ? (demographics[activeCategory][selected[activeCategory]] ?? 0) * 100
     : 0;
 
   // Update selected attribute
@@ -99,10 +94,7 @@ export default function Summary() {
 
   // Save confirmed attributes
   const handleConfirm = () => {
-    localStorage.setItem(
-      "confirmedDemographics",
-      JSON.stringify(selected)
-    );
+    localStorage.setItem("confirmedDemographics", JSON.stringify(selected));
 
     router.push("/");
   };
@@ -112,12 +104,9 @@ export default function Summary() {
       <Navbar />
 
       <section className="flex flex-1 flex-col px-6 pb-8 md:px-8">
-
         {/* Page Header */}
         <div className="mb-8 pt-4">
-          <p className="mb-3 text-sm font-semibold">
-            A.I. ANALYSIS
-          </p>
+          <p className="mb-3 text-sm font-semibold">A.I. ANALYSIS</p>
 
           <h1 className="text-[38px] font-normal leading-none tracking-[-0.06em] md:text-[72px] xl:text-[96px]">
             DEMOGRAPHICS
@@ -148,7 +137,6 @@ export default function Summary() {
           <>
             {/* Dashboard Grid */}
             <div className="grid flex-1 grid-cols-1 gap-3 lg:grid-cols-[160px_minmax(0,1fr)_300px] xl:grid-cols-[200px_minmax(0,1fr)_350px]">
-
               {/* Left Sidebar */}
               <div className="flex flex-row gap-2 lg:flex-col">
                 {categories.map((category) => (
@@ -175,7 +163,6 @@ export default function Summary() {
 
               {/* Center Panel */}
               <div className="relative flex min-h-[360px] flex-col border-t border-[#1a1b1c] bg-[#f0f0f1] p-5">
-
                 <h2 className="text-3xl capitalize tracking-tight">
                   {selected[activeCategory]}
                 </h2>
@@ -183,20 +170,17 @@ export default function Summary() {
                 <div className="flex flex-1 items-center justify-center py-6 lg:justify-end">
                   <ConfidenceCircle percentage={percentage} />
                 </div>
-
               </div>
 
               {/* Right Sidebar */}
               <div className="border-t border-[#1a1b1c] bg-[#f0f0f1]">
-
                 <div className="flex items-center justify-between p-4 text-xs font-semibold uppercase">
                   <span>{activeCategory}</span>
                   <span>A.I. Confidence</span>
                 </div>
 
                 {sortedScores.map(([attribute, score]) => {
-                  const isSelected =
-                    selected[activeCategory] === attribute;
+                  const isSelected = selected[activeCategory] === attribute;
 
                   return (
                     <button
@@ -210,12 +194,9 @@ export default function Summary() {
                       }`}
                     >
                       <div className="flex items-center gap-3">
-
                         <div
                           className={`flex h-3 w-3 rotate-45 items-center justify-center border ${
-                            isSelected
-                              ? "border-white"
-                              : "border-[#1a1b1c]"
+                            isSelected ? "border-white" : "border-[#1a1b1c]"
                           }`}
                         >
                           {isSelected && (
@@ -223,32 +204,26 @@ export default function Summary() {
                           )}
                         </div>
 
-                        <span className="capitalize">
-                          {attribute}
-                        </span>
+                        <span className="capitalize">{attribute}</span>
                       </div>
 
-                      <span>
-                        {(score * 100).toFixed(2)}%
-                      </span>
+                      <span>{(score * 100).toFixed(2)}%</span>
                     </button>
                   );
                 })}
-
               </div>
             </div>
 
             {/* Instructions */}
             <p className="py-4 text-center text-xs text-gray-500">
-              If A.I. estimate is wrong, select the correct one.
-              These results are simulated.
+              If A.I. estimate is wrong, select the correct one. These results
+              are simulated.
             </p>
           </>
         )}
 
         {/* Bottom Navigation */}
         <div className="mt-4 flex items-center justify-between">
-
           <button
             onClick={() => router.push("/select")}
             className="group flex items-center gap-5"
@@ -257,14 +232,11 @@ export default function Summary() {
               <IoCaretBack className="-rotate-45" />
             </div>
 
-            <span className="text-sm font-semibold">
-              BACK
-            </span>
+            <span className="text-sm font-semibold">BACK</span>
           </button>
 
           {demographics && (
             <div className="flex gap-3">
-
               <button
                 onClick={handleReset}
                 className="border border-[#1a1b1c] px-5 py-2 text-xs font-semibold transition-colors hover:bg-gray-200"
@@ -278,10 +250,8 @@ export default function Summary() {
               >
                 CONFIRM
               </button>
-
             </div>
           )}
-
         </div>
       </section>
     </main>

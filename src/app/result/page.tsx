@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { IoCaretBack, IoCaretForward } from "react-icons/io5";
 import Image from "next/image";
 import Navbar from "@/src/components/Navbar";
-import RotatingDiamonds from "@/src/components/RotatingDdiamonds";
+import RotatingDiamonds from "@/src/components/RotatingDiamonds";
 import { submitImage } from "@/src/lib/api";
 import AnalysisLoading from "@/src/components/AnalysisLoading";
 
@@ -60,13 +60,11 @@ export default function Result() {
     try {
       const demographics = await submitImage(image);
 
-      console.log("Demographics:", demographics);
 
       localStorage.setItem("demographics", JSON.stringify(demographics));
 
       router.push("/select");
     } catch (error) {
-      console.error(error);
 
       setError("Unable to analyze image. Please try again.");
     } finally {
